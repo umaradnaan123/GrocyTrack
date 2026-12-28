@@ -1,7 +1,6 @@
 *.iml
-.gradle/
+.gradle
 /local.properties
-local.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -10,23 +9,13 @@ local.properties
 /.idea/assetWizardSettings.xml
 .DS_Store
 /build
-build/
 app/build/
+build/
 /captures
 .externalNativeBuild
 .cxx
-
-# Signing & Secrets
+local.properties
 *.jks
 *.keystore
-*.p12
-*.pfx
 keystore.properties
-signing.properties
-google-services.json
-
-# Build outputs & temp files
-*.apk
-*.aab
-*.tmp
-*.log
+release/

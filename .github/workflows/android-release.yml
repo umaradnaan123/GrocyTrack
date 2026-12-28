@@ -9,58 +9,54 @@ permissions:
   contents: write
 
 jobs:
-  build-and-release:
-    name: Build, Test & Release APK
+  release:
+    name: Build & Release APK
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Cache Gradle packages
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
 
-      - name: Run unit tests
+      - name: Run Unit Tests
         run: ./gradlew testDebugUnitTest
 
       - name: Build Release APK
         run: ./gradlew assembleRelease
 
-      - name: Verify and rename APK
+      - name: Verify and Rename APK
         id: apk
         run: |
-          TAG_NAME="${GITHUB_REF_NAME}"
+          TAG_NAME="${GITHUB_REF#refs/tags/}"
           APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -n 1)
           if [ -z "$APK_PATH" ] || [ ! -s "$APK_PATH" ]; then
-            echo "Error: Release APK not found or empty!"
+            echo "Error: Release APK not found or is empty!"
             exit 1
           fi
-          TARGET_APK="GrocyTrack-${TAG_NAME}.apk"
-          cp "$APK_PATH" "$TARGET_APK"
-          echo "apk_name=$TARGET_APK" >> "$GITHUB_OUTPUT"
+          TARGET_NAME="GrocyTrack-${TAG_NAME}.apk"
+          cp "$APK_PATH" "$TARGET_NAME"
+          echo "apk_name=$TARGET_NAME" >> "$GITHUB_OUTPUT"
+          ls -lh "$TARGET_NAME"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: ${{ steps.apk.outputs.apk_name }}
+          name: "GrocyTrack ${{ github.ref_name }} – First Stable Release"
           generate_release_notes: true
-          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
