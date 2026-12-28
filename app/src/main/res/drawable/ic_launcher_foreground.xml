@@ -1,0 +1,44 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Basket Outline & Fill -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,44 L74,44 L68,76 L40,76 Z" />
+    <path
+        android:fillColor="#107C41"
+        android:pathData="M44,48 L46,72 L49,72 L47,48 Z" />
+    <path
+        android:fillColor="#107C41"
+        android:pathData="M59,48 L57,72 L60,72 L62,48 Z" />
+    <path
+        android:fillColor="#107C41"
+        android:pathData="M53,48 L53,72 L55,72 L55,48 Z" />
+    
+    <!-- Basket Handle -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M42,44 C42,28 66,28 66,44" />
+        
+    <!-- Fresh Tomato / Fruit -->
+    <path
+        android:fillColor="#FF5722"
+        android:pathData="M42,38 C42,32 50,32 50,38 C50,44 42,44 42,38 Z" />
+    <!-- Leaf -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M46,31 C49,30 48,34 46,33 Z" />
+
+    <!-- Carrot -->
+    <path
+        android:fillColor="#FF9800"
+        android:pathData="M58,34 L68,43 L63,45 Z" />
+    <!-- Carrot Top Leaf -->
+    <path
+        android:fillColor="#81C784"
+        android:pathData="M67,41 L73,44 L70,41 Z" />
+</vector>
