@@ -1,161 +1,111 @@
-# Grocery & Vegetable Log (GrocyTrack)
+# GrocyTrack — Grocery & Vegetable Log
 
-A native, offline-first Android application designed to track and manage daily purchases of groceries, vegetables, fruits, dairy, and household items.
+GrocyTrack is a native, offline-first Android application built with Kotlin and Jetpack Compose for tracking daily grocery, vegetable, fruit, dairy, and household purchases.
 
 ---
 
-## Key Features
+## Features
 
 - **Monthly Calendar Dashboard**
-  - Full monthly calendar navigation (previous/next month, today highlight).
-  - Dot indicator markers for days containing recorded items.
-  - Quick summary cards for selected date's total spending and item count.
-  - Overall monthly expenditure tracker.
-  - Instant purchase logging via Floating Action Button.
+  - Interactive monthly calendar with previous/next month navigation and today highlight.
+  - Visual dot markers on dates with recorded purchases.
+  - Selected day and monthly spending overview cards.
+  - Quick-add Floating Action Button and recent purchases list.
 
-- **Add & Edit Purchase**
-  - Autocomplete name suggestions based on past purchases.
-  - Category classification: *Vegetables*, *Fruits*, *Groceries*, *Dairy Products*, *Household Items*, and *Other*.
-  - Quantity with decimal support and configurable units (*kg*, *g*, *L*, *ml*, *pc*, *pkt*, *dz*).
-  - Price input with customizable currency symbol (₹, $, €, £, or custom).
-  - 4-Tier quality rating with star indicators: *Poor*, *Average*, *Good*, *Excellent*.
-  - Optional multiline notes.
-  - Optional photo attachment via Android Photo Picker or CameraX capture, scaled and saved to internal app storage.
+- **Add & Edit Purchases**
+  - Item name input with autocomplete suggestions from previous purchases.
+  - Categories: *Vegetables*, *Fruits*, *Groceries*, *Dairy Products*, *Household Items*, and *Other*.
+  - Decimal quantity support with units (*kg*, *g*, *L*, *ml*, *pc*, *pkt*, *dz*).
+  - Configurable currency symbol with zero-price support.
+  - 4-tier quality rating (*Poor*, *Average*, *Good*, *Excellent*).
+  - Optional multiline notes and optional photo attachment via Android Photo Picker or CameraX (stored privately in internal app storage).
 
-- **Daily Purchases & Centralized Deletion**
-  - Grouped view of all purchases for any chosen date.
-  - Daily expense total and item count.
-  - Duplicate/copy purchase to another date with date picker (creates new record with unique ID and timestamps).
-  - Deletion with confirmation dialog that updates the calendar, daily view, search results, and monthly statistics instantly via reactive Flow queries.
+- **Daily Purchase Details & Centralized Deletion**
+  - View all purchases for any selected date with daily total and item count.
+  - Copy/duplicate any purchase to another date via a date picker.
+  - Centralized deletion with confirmation dialog that immediately updates all screens via reactive `Flow`.
 
-- **Search & Multi-criteria Filtering**
-  - Real-time search by item name.
-  - Search history chips with clear capability.
-  - Filter bottom sheet by Category, Quality rating, and Min/Max Price range.
-  - Clear all filters in one tap.
+- **Search & Filtering**
+  - Real-time search by item name with persisted search history.
+  - Filter by category, quality rating, and min/max price range.
 
-- **Monthly Summary & Visual Analytics**
-  - Month-over-month selector.
-  - Key metrics: Total Spending, Total Items, Average Daily Spending, Peak Day, Lowest Day.
-  - Interactive Donut / Pie Chart for category expense distribution with percentages.
-  - Daily Spending Trend Bar Chart for every day of the month.
+- **Monthly Summary & Analytics**
+  - Month-over-month selector with total spending, item count, daily average, peak day, and lowest day.
+  - Category breakdown donut/pie chart and daily spending bar chart.
   - Top 5 most frequently purchased items.
+  - UTF-8 CSV export and native Android sharing via `FileProvider`.
 
-- **CSV Export & Sharing**
-  - Monthly purchase log export to RFC-compliant CSV with UTF-8 encoding.
-  - Includes: `ID`, `Date`, `Item Name`, `Category`, `Quantity`, `Unit`, `Price`, `Quality`, `Notes`, `Photo Available`.
-  - Android native share sheet via FileProvider.
-
-- **Settings & Preferences**
-  - Currency selection: INR (₹), USD ($), EUR (€), GBP (£), or custom symbol.
-  - Default unit for new items.
-  - Theme selection: System Default, Light, Dark Mode (Emerald Green + Deep Charcoal).
-  - Local database cleanup and search history reset.
-  - 100% offline and private.
+- **Settings & Privacy**
+  - Currency selection (INR `₹`, USD `$`, EUR `€`, GBP `£`, or custom symbol).
+  - Default unit selection and Light / Dark / System theme support.
+  - 100% offline — no account, no cloud database, and no internet connection required.
 
 ---
 
-## Architecture & Technology Stack
+## Tech Stack
 
-- **Language:** Kotlin
-- **UI Framework:** Jetpack Compose (Material 3)
-- **Architecture:** MVVM + Clean Repository Pattern
+- **Language:** Kotlin 2.0.0
+- **UI:** Jetpack Compose + Material 3
+- **Architecture:** MVVM + Repository Pattern
+- **Database:** Room (SQLite) with indexed queries and reactive `Flow`
 - **Dependency Injection:** Dagger Hilt
-- **Local Database:** Room Database with indexes (`date`, `name`, `category`, `quality`)
-- **Reactive Streams:** Kotlin Coroutines & `StateFlow`
-- **Preferences:** Jetpack DataStore Preferences
-- **Camera & Images:** CameraX, Android Photo Picker, Coil
-- **Export:** FileProvider & Android Share Sheet
+- **Preferences:** Jetpack DataStore
+- **Navigation:** Navigation Compose
+- **Media:** CameraX, Android Photo Picker, Coil
+- **Testing:** JUnit 4, Room In-Memory Database, Robolectric, Coroutines Test
 
 ---
 
 ## Project Structure
 
-```
-app/src/
- ├── main/
- │   ├── java/com/example/grocytrack/
- │   │   ├── GrocyTrackApp.kt              # Application class with @HiltAndroidApp
- │   │   ├── MainActivity.kt               # Entry point with edge-to-edge Compose theme
- │   │   ├── data/
- │   │   │   ├── database/AppDatabase.kt   # Room database definition
- │   │   │   ├── dao/PurchaseDao.kt        # Reactive SQL queries and transactions
- │   │   │   ├── entity/PurchaseItemEntity.kt # Indexed database entity
- │   │   │   └── repository/               # PurchaseRepository and SettingsRepository
- │   │   ├── domain/model/PurchaseModels.kt# PurchaseItem, Category, Unit, Quality
- │   │   ├── ui/
- │   │   │   ├── components/               # PurchaseCard, QualityBadge, Charts
- │   │   │   ├── navigation/               # AppNavigation, Screen routes, BottomNavBar
- │   │   │   ├── screens/
- │   │   │   │   ├── calendar/CalendarScreen.kt
- │   │   │   │   ├── daily/DailyScreen.kt
- │   │   │   │   ├── addedit/AddEditScreen.kt
- │   │   │   │   ├── search/SearchScreen.kt
- │   │   │   │   ├── summary/SummaryScreen.kt
- │   │   │   │   └── settings/SettingsScreen.kt
- │   │   │   └── theme/                    # Color, Theme, Type (Emerald Green palette)
- │   │   ├── utils/                        # DateUtils, FileUtils, CsvExporter
- │   │   └── viewmodel/                    # Calendar, Daily, AddEdit, Search, Summary, Settings
- │   └── res/                              # Vectors, drawables, strings, file_paths.xml
- └── test/
-     └── java/com/example/grocytrack/      # 11 Unit tests covering CRUD, Search, Analytics
+```text
+GrocyTrack/
+ ├── .github/workflows/android-release.yml
+ ├── build.gradle.kts
+ ├── settings.gradle.kts
+ ├── gradle.properties
+ └── app/
+     ├── build.gradle.kts
+     └── src/
+         ├── main/
+         │   ├── AndroidManifest.xml
+         │   ├── java/com/example/grocytrack/
+         │   │   ├── GrocyTrackApp.kt
+         │   │   ├── MainActivity.kt
+         │   │   ├── data/           # Room DB, DAO, Entity, Repositories
+         │   │   ├── di/             # Hilt DI modules
+         │   │   ├── domain/model/   # Domain models & enums
+         │   │   ├── ui/             # Compose screens, components, theme, navigation
+         │   │   ├── utils/          # DateUtils, FileUtils, CsvExporter
+         │   │   └── viewmodel/      # StateFlow ViewModels
+         │   └── res/
+         └── test/
+             └── java/com/example/grocytrack/PurchaseRepositoryTest.kt
 ```
 
 ---
 
-## Development Setup
+## Getting Started
 
-1. **Prerequisites:**
-   - Android Studio Ladybug / Meerkat or later.
-   - Android SDK 35 (minimum SDK 26).
-   - JDK 17 or JDK 21.
+### Prerequisites
+- Android Studio (Ladybug or newer)
+- Android SDK 35 (Minimum SDK 26 / Android 8.0)
+- JDK 17 or 21
 
-2. **Open & Sync:**
-   - Clone or open `GrocyTrack` in Android Studio.
-   - Gradle will sync using the Gradle wrapper (`./gradlew`).
-
-3. **Running on Emulator or Physical Device:**
-   - Select an Android Virtual Device (API 26+) or connect your phone via USB with USB Debugging enabled.
-   - Click **Run** (`Shift + F10`) or run from terminal:
-     ```bash
-     ./gradlew installDebug
-     ```
-
----
-
-## Building the APK
-
-### Debug APK
-Run:
+### Build & Run
 ```bash
-./gradlew assembleDebug
-```
-Output location:
-`app/build/outputs/apk/debug/app-debug.apk`
-
-### Installing on Device via ADB
-```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
-
----
-
-## Automated Unit Testing
-
-All unit tests run using Room in-memory database and Robolectric:
-```bash
+# Run unit tests
 ./gradlew testDebugUnitTest
+
+# Build debug APK
+./gradlew assembleDebug
+
+# Build release APK
+./gradlew clean test assembleRelease
 ```
 
-### Verified Test Cases:
-1. `test1_addPurchase`: Validates insertion and entity retrieval.
-2. `test2_updatePurchase`: Tests updating price and quantity.
-3. `test3_deletePurchase`: Verifies complete removal from database.
-4. `test4_fetchPurchasesByDate`: Tests date-specific reactive queries.
-5. `test5_searchPurchases`: Tests filtering by name, category, and quality.
-6. `test6_copyPurchase`: Verifies duplicating to another date with new ID.
-7. `test7_calculateDailySpending`: Verifies daily total and count calculations.
-8. `test8_calculateMonthlySpending`: Tests monthly total aggregations.
-9. `test9_categoryWiseExpenses`: Verifies category breakdowns.
-10. `test10_emptyDatabaseResults`: Handles empty state without crashes.
-11. `test11_zeroPricePurchase`: Validates items with ₹0.00 price.
+---
+
+## Automated Releases
+
+Pushing a version tag matching `v*` (for example, `v1.0.0`) triggers [android-release.yml](.github/workflows/android-release.yml), which runs unit tests, builds the release APK, renames it to `GrocyTrack-<tag>.apk`, and publishes it to GitHub Releases.
